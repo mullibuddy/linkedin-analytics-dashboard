@@ -34,11 +34,11 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 5 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Scaffold Next.js app, install all dependencies, configure Tailwind v4 globals.css
-- [ ] 01-02-PLAN.md — Types + Vitest config + failing test suite (RED state)
-- [ ] 01-03-PLAN.md — Implement lib/csvParser.ts (make 8 unit tests GREEN)
-- [ ] 01-04-PLAN.md — Build UploadZone + ParseConfirmation components + lib/utils.ts
-- [ ] 01-05-PLAN.md — Wire upload page, create dashboard stub, human verification checkpoint
+- [x] 01-01-PLAN.md — Scaffold Next.js app, install all dependencies, configure Tailwind v4 globals.css
+- [x] 01-02-PLAN.md — Types + Vitest config + failing test suite (RED state)
+- [x] 01-03-PLAN.md — Implement lib/csvParser.ts (make 8 unit tests GREEN)
+- [x] 01-04-PLAN.md — Build UploadZone + ParseConfirmation components + lib/utils.ts
+- [x] 01-05-PLAN.md — Wire upload page, create dashboard stub, human verification checkpoint
 
 ### Phase 2: Hero Stats and Data Transforms
 **Goal**: The dashboard displays correct summary statistics drawn from clean, normalized transforms

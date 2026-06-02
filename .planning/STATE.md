@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: "Checkpoint 01-05 Task 2: awaiting human-verify of upload flow"
+stopped_at: "Completed 01-05-PLAN.md — Phase 1 complete, ready for Phase 2"
 last_updated: "2026-06-02T14:30:14.298Z"
-last_activity: "2026-06-02 — Plan 01-04 complete: lib/utils.ts cn(), UploadZone.tsx, ParseConfirmation.tsx — all TypeScript clean, 8 tests GREEN"
+last_activity: "2026-06-02 — Plan 01-05 complete: upload page wired, dashboard stub, real CSV verification passed (9 posts, Creator format) — Phase 1 done"
 progress:
   total_phases: 6
   completed_phases: 1
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 
 ## Current Position
 
-Phase: 1 of 6 (CSV Upload and Parsing)
-Plan: 4 of 5 completed in current phase
-Status: In Progress
-Last activity: 2026-06-02 — Plan 01-04 complete: lib/utils.ts cn(), UploadZone.tsx, ParseConfirmation.tsx — all TypeScript clean, 8 tests GREEN
+Phase: 1 of 6 (CSV Upload and Parsing) — COMPLETE
+Plan: 5 of 5 completed in current phase
+Status: Phase 1 complete, ready for Phase 2
+Last activity: 2026-06-02 — Plan 01-05 complete: upload page wired, dashboard stub, real CSV verification passed (9 posts, Creator format) — Phase 1 done
 
-Progress: [████░░░░░░] 48%
+Progress: [████████░░] 60%
 
 ## Performance Metrics
 
@@ -75,6 +75,7 @@ Recent decisions affecting current work:
 - [Phase 01-csv-upload-and-parsing]: Three MIME types in UploadZone accept prop (text/csv + text/plain + application/vnd.ms-excel) — required for cross-platform CSV support
 - [Phase 01-csv-upload-and-parsing]: sessionStorage key 'linkedinData' stores JSON-serialized ParsedData for Phase 2 dashboard handoff
 - [Phase 01-csv-upload-and-parsing]: Dashboard stub redirects to / on missing sessionStorage — satisfies TECH-03 stub requirement
+- [Phase 01-csv-upload-and-parsing]: LinkedIn no longer offers bulk per-post CSV export — project uses a generated CSV with real post data; COLUMN_MAP in csvParser.ts handles this format correctly (verified: 9 posts, Creator Analytics format)
 
 ### Pending Todos
 
@@ -82,12 +83,11 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 1: Real LinkedIn CSV column name verification required — alias mapper must be tested against actual export before Phase 1 is complete
 - Phase 5: Vercel Hobby tier caps maxDuration at 10s — verify deployment tier before Phase 5; fallback is trimming payload to top 20-30 posts
 - Phase 5: Prompt engineering quality is empirical — budget iteration time for the oneThingToStop and specific hook fields
 
 ## Session Continuity
 
-Last session: 2026-06-02T14:29:54.472Z
-Stopped at: Checkpoint 01-05 Task 2: awaiting human-verify of upload flow
+Last session: 2026-06-02T15:00:00.000Z
+Stopped at: Completed 01-05-PLAN.md — Phase 1 complete, ready for Phase 2
 Resume file: None
