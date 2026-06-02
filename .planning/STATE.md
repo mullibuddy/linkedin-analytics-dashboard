@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-csv-upload-and-parsing-02-PLAN.md
-last_updated: "2026-06-02T14:21:30.678Z"
-last_activity: "2026-06-02 — Plan 01-01 complete: scaffold, dependencies, Tailwind v4 @theme"
+stopped_at: Completed 01-csv-upload-and-parsing-03-PLAN.md
+last_updated: "2026-06-02T09:27:00.000Z"
+last_activity: "2026-06-02 — Plan 01-03 complete: lib/csvParser.ts with BOM stripping, alias mapping, all 8 tests GREEN"
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 5
-  completed_plans: 2
-  percent: 20
+  completed_plans: 3
+  percent: 40
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 ## Current Position
 
 Phase: 1 of 6 (CSV Upload and Parsing)
-Plan: 1 of 5 completed in current phase
+Plan: 3 of 5 completed in current phase
 Status: In Progress
-Last activity: 2026-06-02 — Plan 01-01 complete: scaffold, dependencies, Tailwind v4 @theme
+Last activity: 2026-06-02 — Plan 01-03 complete: lib/csvParser.ts with BOM stripping, alias mapping, all 8 tests GREEN
 
-Progress: [██░░░░░░░░] 20%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
@@ -66,6 +66,9 @@ Recent decisions affecting current work:
 - [Phase 01-csv-upload-and-parsing]: Tailwind v4: custom colors in globals.css @theme block — no tailwind.config.js required
 - [Phase 01-csv-upload-and-parsing]: Type contracts defined before implementation — types/analytics.ts is the single source of truth for all phases
 - [Phase 01-csv-upload-and-parsing]: TDD RED state established — Plan 03 cannot be declared done until all 8 csvParser tests pass
+- [Phase 01-csv-upload-and-parsing]: BOM stripped before Papa.parse — PapaParse does not strip BOM automatically; must call stripBOM() first
+- [Phase 01-csv-upload-and-parsing]: buildAliasMapper returns original (non-lowercased) header for row access — rows use original header key
+- [Phase 01-csv-upload-and-parsing]: parseLinkedInCSV is zero React/browser dependency — fully unit-testable in Node/Vitest environment
 
 ### Pending Todos
 
@@ -79,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-02T14:21:30.676Z
-Stopped at: Completed 01-csv-upload-and-parsing-02-PLAN.md
+Last session: 2026-06-02T09:27:00.000Z
+Stopped at: Completed 01-csv-upload-and-parsing-03-PLAN.md
 Resume file: None
