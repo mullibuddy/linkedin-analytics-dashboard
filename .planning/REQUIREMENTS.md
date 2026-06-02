@@ -8,11 +8,11 @@
 ### Data Ingestion
 
 - [x] **INGST-01**: User can upload a LinkedIn analytics CSV via drag-and-drop or file browse
-- [ ] **INGST-02**: App detects Creator Analytics and Standard Post Analytics export formats automatically via column alias mapping
+- [x] **INGST-02**: App detects Creator Analytics and Standard Post Analytics export formats automatically via column alias mapping
 - [x] **INGST-03**: App strips UTF-8 BOM from CSV before parsing to prevent first-column corruption
 - [ ] **INGST-04**: Parse confirmation shows post count, date range covered, and key columns detected
-- [ ] **INGST-05**: Clear error shown if CSV format is unrecognized, with instructions to try the other export method
-- [ ] **INGST-06**: Clear error shown if fewer than 5 posts are detected
+- [x] **INGST-05**: Clear error shown if CSV format is unrecognized, with instructions to try the other export method
+- [x] **INGST-06**: Clear error shown if fewer than 5 posts are detected
 
 ### Dashboard — Stats & Charts
 
@@ -72,11 +72,11 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INGST-01 | Phase 1 | Complete |
-| INGST-02 | Phase 1 | Pending |
+| INGST-02 | Phase 1 | Complete |
 | INGST-03 | Phase 1 | Complete |
 | INGST-04 | Phase 1 | Pending |
-| INGST-05 | Phase 1 | Pending |
-| INGST-06 | Phase 1 | Pending |
+| INGST-05 | Phase 1 | Complete |
+| INGST-06 | Phase 1 | Complete |
 | TECH-01 | Phase 2 | Pending |
 | TECH-02 | Phase 2 | Pending |
 | TECH-03 | Phase 2 | Pending |
