@@ -12,7 +12,7 @@ Six phases that build the data pipeline from the ground up, each layer verifiabl
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: CSV Upload and Parsing** - Upload page with drag-and-drop, BOM stripping, dual-format detection, and parse confirmation
+- [x] **Phase 1: CSV Upload and Parsing** - Upload page with drag-and-drop, BOM stripping, dual-format detection, and parse confirmation (completed 2026-06-02)
 - [ ] **Phase 2: Hero Stats and Data Transforms** - dataTransforms.ts verified with correct numbers visible in hero stats bar
 - [ ] **Phase 3: Charts and Cadence** - Line chart, grouped bar chart, and cadence analysis rendered from proven data
 - [ ] **Phase 4: Top Posts Table** - Ranked tables (impressions + engagement rate) with expandable rows
@@ -100,7 +100,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. CSV Upload and Parsing | 4/5 | In Progress|  |
+| 1. CSV Upload and Parsing | 5/5 | Complete   | 2026-06-02 |
 | 2. Hero Stats and Data Transforms | 0/TBD | Not started | - |
 | 3. Charts and Cadence | 0/TBD | Not started | - |
 | 4. Top Posts Table | 0/TBD | Not started | - |
