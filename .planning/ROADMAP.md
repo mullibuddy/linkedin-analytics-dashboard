@@ -48,7 +48,11 @@ Plans:
   1. Hero stats bar shows total impressions, average engagement rate (formatted as a percentage, not a decimal), best performing post title, and post count
   2. Navigating directly to the dashboard URL without uploading a CSV redirects back to the upload page
   3. Engagement rate values from LinkedIn's CSV (e.g., 0.023) display as percentages (e.g., 2.3%) in all stats
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — TDD: write failing dataTransforms tests (RED), implement normalizeEngagementRate + computeSummaryStats (GREEN)
+- [ ] 02-02-PLAN.md — Build HeroStats component + wire dashboard page with useMemo + human verification
 
 ### Phase 3: Charts and Cadence
 **Goal**: Users can visually explore their impressions trend, engagement breakdown per post, and posting cadence
@@ -101,7 +105,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. CSV Upload and Parsing | 5/5 | Complete    | 2026-06-02 |
-| 2. Hero Stats and Data Transforms | 0/TBD | Not started | - |
+| 2. Hero Stats and Data Transforms | 0/2 | Not started | - |
 | 3. Charts and Cadence | 0/TBD | Not started | - |
 | 4. Top Posts Table | 0/TBD | Not started | - |
 | 5. AI Analysis Layer | 0/TBD | Not started | - |
