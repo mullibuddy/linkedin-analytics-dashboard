@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 01-05-PLAN.md — Phase 1 complete, ready for Phase 2
-last_updated: "2026-06-02T20:04:03.090Z"
-last_activity: "2026-06-02 — Plan 01-05 complete: upload page wired, dashboard stub, real CSV verification passed (9 posts, Creator format) — Phase 1 done"
+stopped_at: Completed 02-01-PLAN.md — dataTransforms TDD cycle complete, 18 tests passing
+last_updated: "2026-06-02T21:08:40Z"
+last_activity: "2026-06-02 — Plan 02-01 complete: TDD red-green cycle for dataTransforms.ts, 10/10 tests pass, 18 total passing"
 progress:
   total_phases: 6
   completed_phases: 1
@@ -25,10 +25,10 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 
 ## Current Position
 
-Phase: 1 of 6 (CSV Upload and Parsing) — COMPLETE
-Plan: 5 of 5 completed in current phase
-Status: Phase 1 complete, ready for Phase 2
-Last activity: 2026-06-02 — Plan 01-05 complete: upload page wired, dashboard stub, real CSV verification passed (9 posts, Creator format) — Phase 1 done
+Phase: 2 of 6 (Hero Stats and Data Transforms) — In progress
+Plan: 1 of 2 completed in current phase
+Status: Plan 02-01 complete, ready for 02-02
+Last activity: 2026-06-02 — Plan 02-01 complete: TDD red-green cycle for dataTransforms.ts, 10/10 tests pass, 18 total passing
 
 Progress: [████████░░] 60%
 
@@ -53,6 +53,7 @@ Progress: [████████░░] 60%
 | Phase 01-csv-upload-and-parsing P01-02 | 4 | 2 tasks | 4 files |
 | Phase 01-csv-upload-and-parsing P04 | 5 | 2 tasks | 3 files |
 | Phase 01-csv-upload-and-parsing P05 | 1 | 1 tasks | 3 files |
+| Phase 02-hero-stats-and-data-transforms P01 | 1 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,9 @@ Recent decisions affecting current work:
 - [Phase 01-csv-upload-and-parsing]: sessionStorage key 'linkedinData' stores JSON-serialized ParsedData for Phase 2 dashboard handoff
 - [Phase 01-csv-upload-and-parsing]: Dashboard stub redirects to / on missing sessionStorage — satisfies TECH-03 stub requirement
 - [Phase 01-csv-upload-and-parsing]: LinkedIn no longer offers bulk per-post CSV export — project uses a generated CSV with real post data; COLUMN_MAP in csvParser.ts handles this format correctly (verified: 9 posts, Creator Analytics format)
+- [Phase 02-hero-stats-and-data-transforms]: normalizeEngagementRate threshold is < 1: LinkedIn exports are always 0.0xx decimals; any value >= 1 is already a percentage
+- [Phase 02-hero-stats-and-data-transforms]: computeSummaryStats empty-array guard returns fully-typed zero-state — callers never need to null-check topPost
+- [Phase 02-hero-stats-and-data-transforms]: normalizedRates computed inline (not stored back on posts) — LinkedInPost objects remain read-only
 
 ### Pending Todos
 

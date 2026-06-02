@@ -51,7 +51,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — TDD: write failing dataTransforms tests (RED), implement normalizeEngagementRate + computeSummaryStats (GREEN)
+- [x] 02-01-PLAN.md — TDD: write failing dataTransforms tests (RED), implement normalizeEngagementRate + computeSummaryStats (GREEN)
 - [ ] 02-02-PLAN.md — Build HeroStats component + wire dashboard page with useMemo + human verification
 
 ### Phase 3: Charts and Cadence
@@ -105,7 +105,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. CSV Upload and Parsing | 5/5 | Complete    | 2026-06-02 |
-| 2. Hero Stats and Data Transforms | 0/2 | Not started | - |
+| 2. Hero Stats and Data Transforms | 1/2 | In progress | - |
 | 3. Charts and Cadence | 0/TBD | Not started | - |
 | 4. Top Posts Table | 0/TBD | Not started | - |
 | 5. AI Analysis Layer | 0/TBD | Not started | - |
