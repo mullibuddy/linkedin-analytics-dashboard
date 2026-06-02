@@ -32,3 +32,19 @@ export interface SummaryStats {
   topPost: LinkedInPost;
   postCount: number;
 }
+
+// Phase 3: Chart data contracts
+export interface ChartDataPoint {
+  dateLabel: string;   // 'Mar 15' (daily) or 'Mar 9' (week-start label for weekly bucket)
+  dateISO: string;     // 'YYYY-MM-DD' — used to match ReferenceDot to post.date
+  impressions: number;
+  content: string;     // Full content; truncate at display time in tooltip
+}
+
+export interface CadenceStats {
+  postsPerWeek: number;
+  bestDay: string;              // 'Monday', 'Tuesday', etc.
+  avgDaysBetweenPosts: number;
+  consistencyScore: number;     // 0–100 integer
+  summary: string;              // Plain-English sentence
+}

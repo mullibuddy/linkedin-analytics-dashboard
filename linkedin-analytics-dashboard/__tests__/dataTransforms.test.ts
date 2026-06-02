@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { normalizeEngagementRate, computeSummaryStats } from '@/lib/dataTransforms';
+import { normalizeEngagementRate, computeSummaryStats, prepareChartData, bucketByWeek, getTop10ByImpressions, computeCadenceStats } from '@/lib/dataTransforms';
 import type { LinkedInPost } from '@/types/analytics';
 
 const FIXTURE_POSTS: LinkedInPost[] = [
@@ -62,5 +62,149 @@ describe('computeSummaryStats', () => {
     expect(stats.totalImpressions).toBe(0);
     expect(stats.postCount).toBe(0);
     expect(stats.avgEngagementRate).toBe(0);
+  });
+});
+
+// Large fixture: 31 posts spanning 8 weeks (one every 2 days, 2024-01-01 start)
+const LARGE_FIXTURE_POSTS: LinkedInPost[] = Array.from({ length: 31 }, (_, i) => {
+  const date = new Date(2024, 0, 1 + i * 2); // 2024-01-01 + 2 days each
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const dateStr = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return {
+    date: dateStr,
+    impressions: 100 + (i * 61) % 1901, // vary 100–2000
+    uniqueImpressions: 80,
+    clicks: 5,
+    likes: 3,
+    comments: 1,
+    shares: 0,
+    follows: 0,
+    engagementRate: 0.05,
+    content: `Post number ${i + 1}`,
+  };
+});
+
+// 11 posts fixture (FIXTURE_POSTS 5 + 6 synthetic)
+const ELEVEN_POSTS: LinkedInPost[] = [
+  ...FIXTURE_POSTS,
+  { date: '2024-03-01', impressions: 500, uniqueImpressions: 400, clicks: 10, likes: 8, comments: 2, shares: 1, follows: 0, engagementRate: 0.04, content: 'Post 6' },
+  { date: '2024-03-08', impressions: 300, uniqueImpressions: 250, clicks: 5, likes: 4, comments: 1, shares: 0, follows: 0, engagementRate: 0.03, content: 'Post 7' },
+  { date: '2024-03-15', impressions: 1500, uniqueImpressions: 1100, clicks: 50, likes: 40, comments: 10, shares: 8, follows: 4, engagementRate: 0.07, content: 'Post 8' },
+  { date: '2024-03-22', impressions: 750, uniqueImpressions: 600, clicks: 15, likes: 12, comments: 3, shares: 2, follows: 1, engagementRate: 0.05, content: 'Post 9' },
+  { date: '2024-03-29', impressions: 2500, uniqueImpressions: 1800, clicks: 100, likes: 90, comments: 25, shares: 20, follows: 10, engagementRate: 0.11, content: 'Post 10' },
+  { date: '2024-04-05', impressions: 400, uniqueImpressions: 320, clicks: 8, likes: 6, comments: 1, shares: 0, follows: 0, engagementRate: 0.03, content: 'Post 11' },
+];
+
+describe('prepareChartData', () => {
+  it('returns [] for empty posts array', () => {
+    expect(prepareChartData([])).toEqual([]);
+  });
+
+  it('returns ChartDataPoint[] sorted by date ascending for <= 30 posts', () => {
+    const result = prepareChartData(FIXTURE_POSTS);
+    expect(result.length).toBe(5);
+    // Check ascending order
+    for (let i = 1; i < result.length; i++) {
+      expect(result[i].dateISO >= result[i - 1].dateISO).toBe(true);
+    }
+  });
+
+  it('each point has correct dateLabel, dateISO, impressions, content for <= 30 posts', () => {
+    const result = prepareChartData(FIXTURE_POSTS);
+    // First post: 2024-01-15 -> 'Jan 15'
+    expect(result[0].dateISO).toBe('2024-01-15');
+    expect(result[0].dateLabel).toBe('Jan 15');
+    expect(result[0].impressions).toBe(1200);
+    expect(result[0].content).toBe('My first post about AI');
+  });
+
+  it('uses bucketByWeek path (fewer points than 31 inputs) when posts.length > 30', () => {
+    const result = prepareChartData(LARGE_FIXTURE_POSTS);
+    expect(result.length).toBeLessThan(LARGE_FIXTURE_POSTS.length);
+  });
+});
+
+describe('bucketByWeek', () => {
+  it('31-post fixture spanning 8 weeks returns fewer ChartDataPoints than input posts', () => {
+    const result = bucketByWeek(LARGE_FIXTURE_POSTS);
+    expect(result.length).toBeLessThan(LARGE_FIXTURE_POSTS.length);
+  });
+
+  it('each dateISO in a weekly bucket is a Monday (getDay === 1)', () => {
+    const { parseISO, getDay } = require('date-fns');
+    const result = bucketByWeek(LARGE_FIXTURE_POSTS);
+    for (const point of result) {
+      expect(getDay(parseISO(point.dateISO))).toBe(1);
+    }
+  });
+
+  it('impressions for a bucket equals sum of all posts in that week', () => {
+    const { parseISO, startOfWeek, format } = require('date-fns');
+    const result = bucketByWeek(LARGE_FIXTURE_POSTS);
+    // Manually bucket the first week and compare
+    const firstBucketISO = result[0].dateISO;
+    const weekTotal = LARGE_FIXTURE_POSTS.filter((p) => {
+      const ws = startOfWeek(parseISO(p.date), { weekStartsOn: 1 });
+      return format(ws, 'yyyy-MM-dd') === firstBucketISO;
+    }).reduce((sum, p) => sum + p.impressions, 0);
+    expect(result[0].impressions).toBe(weekTotal);
+  });
+});
+
+describe('getTop10ByImpressions', () => {
+  it('returns exactly 10 posts when given > 10 posts', () => {
+    const result = getTop10ByImpressions(ELEVEN_POSTS);
+    expect(result.length).toBe(10);
+  });
+
+  it('returned posts are sorted by impressions descending', () => {
+    const result = getTop10ByImpressions(ELEVEN_POSTS);
+    expect(result[0].impressions).toBeGreaterThanOrEqual(result[1].impressions);
+  });
+
+  it('returns all posts when given < 10 posts (FIXTURE_POSTS has 5)', () => {
+    const result = getTop10ByImpressions(FIXTURE_POSTS);
+    expect(result.length).toBe(5);
+  });
+
+  it('does not mutate the original array', () => {
+    const copy = [...ELEVEN_POSTS];
+    getTop10ByImpressions(ELEVEN_POSTS);
+    expect(ELEVEN_POSTS[0].impressions).toBe(copy[0].impressions);
+  });
+});
+
+describe('computeCadenceStats', () => {
+  it('does not throw and returns consistencyScore 0 and non-empty summary for a single post', () => {
+    const result = computeCadenceStats([FIXTURE_POSTS[0]]);
+    expect(() => computeCadenceStats([FIXTURE_POSTS[0]])).not.toThrow();
+    expect(result.consistencyScore).toBe(0);
+    expect(result.summary.length).toBeGreaterThan(0);
+  });
+
+  it('does not throw for empty array', () => {
+    expect(() => computeCadenceStats([])).not.toThrow();
+  });
+
+  it('computes correct postsPerWeek for FIXTURE_POSTS (5 posts, 28-day span = 1.3)', () => {
+    const result = computeCadenceStats(FIXTURE_POSTS);
+    // 5 posts / 28 days * 7 = 1.25 -> toFixed(1) = 1.3
+    expect(result.postsPerWeek).toBe(parseFloat(((5 / 28) * 7).toFixed(1)));
+  });
+
+  it('returns a valid day name as bestDay for FIXTURE_POSTS', () => {
+    const validDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const result = computeCadenceStats(FIXTURE_POSTS);
+    expect(validDays).toContain(result.bestDay);
+  });
+
+  it('computes avgDaysBetweenPosts = 7.0 for FIXTURE_POSTS (4 gaps of 7 days each)', () => {
+    const result = computeCadenceStats(FIXTURE_POSTS);
+    expect(result.avgDaysBetweenPosts).toBe(7.0);
+  });
+
+  it('summary string contains bestDay value', () => {
+    const result = computeCadenceStats(FIXTURE_POSTS);
+    expect(result.summary).toContain(result.bestDay);
   });
 });
