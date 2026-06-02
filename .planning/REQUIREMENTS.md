@@ -87,11 +87,10 @@
 | DASH-05 | Phase 3 | Pending |
 | DASH-09 | Phase 3 | Pending |
 | DASH-10 | Phase 3 | Pending |
+| TECH-04 | Phase 3 | Pending |
 | DASH-06 | Phase 4 | Pending |
 | DASH-07 | Phase 4 | Pending |
 | DASH-08 | Phase 4 | Pending |
-| TECH-04 | Phase 3 | Pending |
-| TECH-05 | Phase 6 | Pending |
 | AI-01 | Phase 5 | Pending |
 | AI-02 | Phase 5 | Pending |
 | AI-03 | Phase 5 | Pending |
@@ -100,6 +99,7 @@
 | AI-06 | Phase 5 | Pending |
 | AI-07 | Phase 5 | Pending |
 | AI-08 | Phase 5 | Pending |
+| TECH-05 | Phase 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 29 total
@@ -108,4 +108,4 @@
 
 ---
 *Requirements defined: 2026-06-01*
-*Last updated: 2026-06-01 after initial definition*
+*Last updated: 2026-06-01 after roadmap creation (traceability confirmed)*
