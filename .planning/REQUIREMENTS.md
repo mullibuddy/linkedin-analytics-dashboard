@@ -16,7 +16,7 @@
 
 ### Dashboard — Stats & Charts
 
-- [ ] **DASH-01**: Hero stats bar shows total impressions, average engagement rate (%), best performing post, and post count
+- [x] **DASH-01**: Hero stats bar shows total impressions, average engagement rate (%), best performing post, and post count
 - [ ] **DASH-02**: Impressions over time displayed as a line chart with hover tooltip (date + impressions + truncated content)
 - [ ] **DASH-03**: Top 3 performing posts marked with a distinct dot on the impressions chart
 - [ ] **DASH-04**: If more than 30 posts, chart aggregates by week for readability
@@ -40,9 +40,9 @@
 
 ### Technical Foundation
 
-- [ ] **TECH-01**: Engagement rate normalized from decimal to percentage in dataTransforms.ts
-- [ ] **TECH-02**: Parsed CSV data passed from upload page to dashboard via sessionStorage
-- [ ] **TECH-03**: Dashboard page redirects to upload if sessionStorage data is missing
+- [x] **TECH-01**: Engagement rate normalized from decimal to percentage in dataTransforms.ts
+- [x] **TECH-02**: Parsed CSV data passed from upload page to dashboard via sessionStorage
+- [x] **TECH-03**: Dashboard page redirects to upload if sessionStorage data is missing
 - [ ] **TECH-04**: All chart and interactive components use 'use client' directive; Anthropic SDK is server-only
 - [ ] **TECH-05**: Dashboard is mobile responsive — charts full width, table collapses to cards
 
@@ -77,10 +77,10 @@
 | INGST-04 | Phase 1 | Complete |
 | INGST-05 | Phase 1 | Complete |
 | INGST-06 | Phase 1 | Complete |
-| TECH-01 | Phase 2 | Pending |
-| TECH-02 | Phase 2 | Pending |
-| TECH-03 | Phase 2 | Pending |
-| DASH-01 | Phase 2 | Pending |
+| TECH-01 | Phase 2 | Complete |
+| TECH-02 | Phase 2 | Complete |
+| TECH-03 | Phase 2 | Complete |
+| DASH-01 | Phase 2 | Complete |
 | DASH-02 | Phase 3 | Pending |
 | DASH-03 | Phase 3 | Pending |
 | DASH-04 | Phase 3 | Pending |

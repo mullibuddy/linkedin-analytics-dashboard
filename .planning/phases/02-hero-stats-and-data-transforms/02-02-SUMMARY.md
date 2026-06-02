@@ -74,8 +74,14 @@ TypeScript build: exits 0, no type errors. Dashboard bundle: 650B → 1.16kB (He
 
 ## Checkpoint Status
 
-**Awaiting human verification** — dev server running at http://localhost:3003.
-Upload a LinkedIn CSV and confirm the 4 stat cards render with correct values.
+**APPROVED** — Human verification passed 2026-06-02.
+
+Verified criteria:
+- Total Impressions: 1,251 (comma-formatted)
+- Avg Engagement: 8.8% (> 1%, correct normalization)
+- Top Post: truncated content text visible
+- Post Count: 9
+- Direct /dashboard navigation redirects to /
 
 ## Deviations from Plan
 
