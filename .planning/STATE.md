@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 02-01-PLAN.md — dataTransforms TDD cycle complete, 18 tests passing
-last_updated: "2026-06-02T21:08:40Z"
-last_activity: "2026-06-02 — Plan 02-01 complete: TDD red-green cycle for dataTransforms.ts, 10/10 tests pass, 18 total passing"
+status: checkpoint
+stopped_at: "02-02-PLAN.md — HeroStats + dashboard wiring complete, awaiting human-verify checkpoint"
+last_updated: "2026-06-02T21:11:51Z"
+last_activity: "2026-06-02 — Plan 02-02 tasks 1+2 complete: HeroStats.tsx built, dashboard/page.tsx wired with useMemo; awaiting human verification at http://localhost:3003"
 progress:
   total_phases: 6
   completed_phases: 1
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 
 ## Current Position
 
-Phase: 2 of 6 (Hero Stats and Data Transforms) — In progress
-Plan: 1 of 2 completed in current phase
-Status: Plan 02-01 complete, ready for 02-02
-Last activity: 2026-06-02 — Plan 02-01 complete: TDD red-green cycle for dataTransforms.ts, 10/10 tests pass, 18 total passing
+Phase: 2 of 6 (Hero Stats and Data Transforms) — Awaiting checkpoint verification
+Plan: 2 of 2 tasks complete, awaiting human-verify
+Status: Plan 02-02 auto tasks done, checkpoint:human-verify pending
+Last activity: 2026-06-02 — Plan 02-02 complete: HeroStats.tsx + useMemo wiring done, dev server at http://localhost:3003
 
-Progress: [████████░░] 60%
+Progress: [████████░░] 65%
 
 ## Performance Metrics
 
@@ -54,6 +54,7 @@ Progress: [████████░░] 60%
 | Phase 01-csv-upload-and-parsing P04 | 5 | 2 tasks | 3 files |
 | Phase 01-csv-upload-and-parsing P05 | 1 | 1 tasks | 3 files |
 | Phase 02-hero-stats-and-data-transforms P01 | 1 | 2 tasks | 2 files |
+| Phase 02-hero-stats-and-data-transforms P02 | 3 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,8 @@ Recent decisions affecting current work:
 - [Phase 02-hero-stats-and-data-transforms]: normalizeEngagementRate threshold is < 1: LinkedIn exports are always 0.0xx decimals; any value >= 1 is already a percentage
 - [Phase 02-hero-stats-and-data-transforms]: computeSummaryStats empty-array guard returns fully-typed zero-state — callers never need to null-check topPost
 - [Phase 02-hero-stats-and-data-transforms]: normalizedRates computed inline (not stored back on posts) — LinkedInPost objects remain read-only
+- [Phase 02-hero-stats-and-data-transforms]: HeroStats is purely presentational — no internal state; useMemo in dashboard/page.tsx owns computation
+- [Phase 02-hero-stats-and-data-transforms]: stats useMemo returns null when parsedData is null — conditional render avoids null propagation into HeroStats
 
 ### Pending Todos
 
