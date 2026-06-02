@@ -64,7 +64,11 @@ Plans:
   3. When there are more than 30 posts, the chart aggregates data to weekly buckets automatically
   4. Grouped bar chart shows likes, comments, shares, and clicks for the top 10 posts by impressions
   5. Cadence section shows posts per week, best performing day, average days between posts, consistency score, and a plain-English summary sentence
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — TDD: append ChartDataPoint + CadenceStats types (RED), implement 4 new transform functions (GREEN)
+- [ ] 03-02-PLAN.md — Build ImpressionsChart + EngagementChart + CadenceSection components, wire dashboard, human verification
 
 ### Phase 4: Top Posts Table
 **Goal**: Users can see their top posts ranked two ways and read the full content of any post
@@ -106,7 +110,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. CSV Upload and Parsing | 5/5 | Complete    | 2026-06-02 |
 | 2. Hero Stats and Data Transforms | 2/2 | Complete    | 2026-06-02 |
-| 3. Charts and Cadence | 0/TBD | Not started | - |
+| 3. Charts and Cadence | 0/2 | Not started | - |
 | 4. Top Posts Table | 0/TBD | Not started | - |
 | 5. AI Analysis Layer | 0/TBD | Not started | - |
 | 6. Polish and Demo Prep | 0/TBD | Not started | - |
