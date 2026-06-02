@@ -1,12 +1,19 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import type { ParsedData } from '@/types/analytics';
+import { computeSummaryStats } from '@/lib/dataTransforms';
+import HeroStats from '@/components/HeroStats';
 
 export default function DashboardPage() {
   const router = useRouter();
   const [parsedData, setParsedData] = useState<ParsedData | null>(null);
+
+  const stats = useMemo(
+    () => parsedData ? computeSummaryStats(parsedData.posts) : null,
+    [parsedData]
+  );
 
   useEffect(() => {
     const raw = sessionStorage.getItem('linkedinData');
@@ -34,9 +41,7 @@ export default function DashboardPage() {
     <main className="min-h-screen bg-background p-8">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
-        <p className="text-gray-500">
-          {parsedData.posts.length} posts loaded ({parsedData.format} format). Dashboard charts coming in Phase 2.
-        </p>
+        {stats && <HeroStats stats={stats} />}
       </div>
     </main>
   );
