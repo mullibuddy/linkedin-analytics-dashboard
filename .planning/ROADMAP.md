@@ -31,7 +31,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. A parse confirmation banner shows post count, date range, and which key columns were detected
   4. Uploading an unrecognized CSV format shows a clear error with instructions to try the other export method
   5. Uploading a CSV with fewer than 5 posts shows a clear error preventing dashboard navigation
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Scaffold Next.js app, install all dependencies, configure Tailwind v4 globals.css
+- [ ] 01-02-PLAN.md — Types + Vitest config + failing test suite (RED state)
+- [ ] 01-03-PLAN.md — Implement lib/csvParser.ts (make 8 unit tests GREEN)
+- [ ] 01-04-PLAN.md — Build UploadZone + ParseConfirmation components + lib/utils.ts
+- [ ] 01-05-PLAN.md — Wire upload page, create dashboard stub, human verification checkpoint
 
 ### Phase 2: Hero Stats and Data Transforms
 **Goal**: The dashboard displays correct summary statistics drawn from clean, normalized transforms
@@ -93,7 +100,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. CSV Upload and Parsing | 0/TBD | Not started | - |
+| 1. CSV Upload and Parsing | 0/5 | Not started | - |
 | 2. Hero Stats and Data Transforms | 0/TBD | Not started | - |
 | 3. Charts and Cadence | 0/TBD | Not started | - |
 | 4. Top Posts Table | 0/TBD | Not started | - |
