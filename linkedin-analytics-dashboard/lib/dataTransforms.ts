@@ -137,6 +137,19 @@ export function getTop10ByImpressions(posts: LinkedInPost[]): LinkedInPost[] {
 }
 
 /**
+ * Returns the top 5 posts by normalized engagement rate (descending).
+ * normalizeEngagementRate is applied during sort comparison — the
+ * engagementRate value on LinkedInPost is NOT mutated (Phase 2 decision:
+ * normalizedRates computed inline, posts remain read-only).
+ * Does not mutate the input array (spread copy before sort).
+ */
+export function getTop5ByEngagementRate(posts: LinkedInPost[]): LinkedInPost[] {
+  return [...posts]
+    .sort((a, b) => normalizeEngagementRate(b.engagementRate) - normalizeEngagementRate(a.engagementRate))
+    .slice(0, 5);
+}
+
+/**
  * Computes cadence statistics from an array of LinkedIn posts.
  *
  * Returns postsPerWeek, bestDay, avgDaysBetweenPosts, consistencyScore (0–100),
