@@ -3,12 +3,17 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import type { ParsedData } from '@/types/analytics';
+import type { AnalysisResponse } from '@/types/analysis';
 import { computeSummaryStats, prepareChartData, getTop10ByImpressions, computeCadenceStats, getTop5ByEngagementRate } from '@/lib/dataTransforms';
 import HeroStats from '@/components/HeroStats';
 import ImpressionsChart from '@/components/ImpressionsChart';
 import EngagementChart from '@/components/EngagementChart';
 import CadenceSection from '@/components/CadenceSection';
 import TopPostsTable from '@/components/TopPostsTable';
+import AnalyzeButton from '@/components/AnalyzeButton';
+import AILoadingSequence from '@/components/AILoadingSequence';
+import AIPerformanceCards from '@/components/AIPerformanceCards';
+import AIRecommendationCards from '@/components/AIRecommendationCards';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -44,6 +49,32 @@ export default function DashboardPage() {
     () => parsedData ? getTop5ByEngagementRate(parsedData.posts) : [],
     [parsedData]
   );
+
+  type AnalysisState = 'idle' | 'loading' | 'complete' | 'error';
+  const [analysisState, setAnalysisState] = useState<AnalysisState>('idle');
+  const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null);
+
+  const handleAnalyze = async () => {
+    if (!parsedData || !stats) return;
+    setAnalysisState('loading');
+    try {
+      const res = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          posts: parsedData.posts.slice(0, 50),
+          summaryStats: stats,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: AnalysisResponse = await res.json();
+      if ('error' in data) throw new Error(String((data as { error: string }).error));
+      setAnalysis(data);
+      setAnalysisState('complete');
+    } catch {
+      setAnalysisState('error');
+    }
+  };
 
   useEffect(() => {
     const raw = sessionStorage.getItem('linkedinData');
@@ -107,6 +138,31 @@ export default function DashboardPage() {
             </div>
           </section>
         )}
+
+        {/* AI Analysis */}
+        <section className="mt-10">
+          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            {analysisState === 'idle' && (
+              <div className="flex flex-col items-center gap-3 py-8">
+                <p className="text-gray-500 text-sm">Get AI-powered insights from your LinkedIn data</p>
+                <AnalyzeButton onClick={handleAnalyze} />
+              </div>
+            )}
+            {analysisState === 'loading' && <AILoadingSequence />}
+            {analysisState === 'error' && (
+              <div className="flex flex-col items-center gap-4 py-8">
+                <p className="text-red-600 font-medium">Analysis failed. Please try again.</p>
+                <AnalyzeButton onClick={handleAnalyze} />
+              </div>
+            )}
+            {analysisState === 'complete' && analysis && (
+              <div className="flex flex-col gap-10">
+                <AIPerformanceCards analysis={analysis.performanceAnalysis} />
+                <AIRecommendationCards recommendations={analysis.recommendations} />
+              </div>
+            )}
+          </div>
+        </section>
       </div>
     </main>
   );
