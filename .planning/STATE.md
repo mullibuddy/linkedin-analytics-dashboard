@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 03-02-PLAN.md — Phase 3 fully verified, ready for Phase 4 Top Posts Table
-last_updated: "2026-06-03T00:35:28.565Z"
-last_activity: 2026-06-03 — 3 chart components human-verified; EngagementChart legend-collision fix committed (66b96d1); Phase 3 closed
+status: in_progress
+stopped_at: Completed 04-01-PLAN.md — getTop5ByEngagementRate TDD complete, 41 tests green
+last_updated: "2026-06-03T00:47:34Z"
+last_activity: 2026-06-03 — TDD RED-GREEN for getTop5ByEngagementRate; 6 new tests + implementation; full suite 41/41
 progress:
   total_phases: 6
   completed_phases: 3
-  total_plans: 9
-  completed_plans: 9
-  percent: 89
+  total_plans: 10
+  completed_plans: 10
+  percent: 91
 ---
 
 # Project State
@@ -25,10 +25,10 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 
 ## Current Position
 
-Phase: 3 of 6 (Charts and Cadence) — COMPLETE
-Plan: 03-02 fully complete — human-verified in browser, all 5 success criteria passed
-Status: Phase 3 done. Next: Phase 4 (Top Posts Table)
-Last activity: 2026-06-03 — 3 chart components human-verified; EngagementChart legend-collision fix committed (66b96d1); Phase 3 closed
+Phase: 4 of 6 (Top Posts Table) — IN PROGRESS
+Plan: 04-01 fully complete — TDD RED-GREEN for getTop5ByEngagementRate; 41 tests green
+Status: Phase 4 started. Plan 04-01 done. Next: 04-02 (TopPostsTable component + wiring)
+Last activity: 2026-06-03 — TDD RED-GREEN for getTop5ByEngagementRate; 6 new tests + implementation; full suite 41/41
 
 Progress: [█████████░] 89%
 
@@ -57,6 +57,7 @@ Progress: [█████████░] 89%
 | Phase 02-hero-stats-and-data-transforms P02 | 3 | 2 tasks | 2 files |
 | Phase 03-charts-and-cadence P01 | 6 | 2 tasks | 3 files |
 | Phase 03-charts-and-cadence P02 | 8 | 3 tasks | 4 files |
+| Phase 04-top-posts-table P01 | 5 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -93,6 +94,8 @@ Recent decisions affecting current work:
 - [Phase 03-charts-and-cadence]: top3 derived from top10.slice(0,3) via separate useMemo — consistent sort order with top10
 - [Phase 03-charts-and-cadence]: CadenceSection renders fragment — parent section div owns outer shadow; cards provide inner structure
 - [Phase 03-charts-and-cadence]: EngagementChart Legend verticalAlign=top — bottom legend collides with angled -35deg X-axis labels; top position eliminates collision
+- [Phase 04-top-posts-table]: normalizeEngagementRate called in comparator only — engagementRate field on LinkedInPost stays untouched (mirrors Phase 2 normalizedRates-inline decision)
+- [Phase 04-top-posts-table]: slice(0, 5) after sort handles both under-5 and over-5 inputs correctly — no special-case branching needed
 
 ### Pending Todos
 
@@ -105,6 +108,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-03T00:15:00Z
-Stopped at: Completed 03-02-PLAN.md — Phase 3 fully verified, ready for Phase 4 Top Posts Table
+Last session: 2026-06-03T00:47:34Z
+Stopped at: Completed 04-01-PLAN.md — getTop5ByEngagementRate TDD complete, 41 tests green
 Resume file: None
