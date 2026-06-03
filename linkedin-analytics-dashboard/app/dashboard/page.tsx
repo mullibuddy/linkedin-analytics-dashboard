@@ -3,11 +3,12 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import type { ParsedData } from '@/types/analytics';
-import { computeSummaryStats, prepareChartData, getTop10ByImpressions, computeCadenceStats } from '@/lib/dataTransforms';
+import { computeSummaryStats, prepareChartData, getTop10ByImpressions, computeCadenceStats, getTop5ByEngagementRate } from '@/lib/dataTransforms';
 import HeroStats from '@/components/HeroStats';
 import ImpressionsChart from '@/components/ImpressionsChart';
 import EngagementChart from '@/components/EngagementChart';
 import CadenceSection from '@/components/CadenceSection';
+import TopPostsTable from '@/components/TopPostsTable';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -35,6 +36,12 @@ export default function DashboardPage() {
 
   const cadenceStats = useMemo(
     () => parsedData ? computeCadenceStats(parsedData.posts) : null,
+    [parsedData]
+  );
+
+  const top5ByImpressions = useMemo(() => top10.slice(0, 5), [top10]);
+  const top5ByEngagement = useMemo(
+    () => parsedData ? getTop5ByEngagementRate(parsedData.posts) : [],
     [parsedData]
   );
 
@@ -87,6 +94,16 @@ export default function DashboardPage() {
           <section className="mt-8">
             <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
               <CadenceSection stats={cadenceStats} />
+            </div>
+          </section>
+        )}
+
+        {/* Top Posts */}
+        {top5ByImpressions.length > 0 && (
+          <section className="mt-8">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4">Top Posts</h2>
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+              <TopPostsTable byImpressions={top5ByImpressions} byEngagement={top5ByEngagement} />
             </div>
           </section>
         )}
