@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Completed 03-01-PLAN.md — TDD GREEN for 4 new transform functions, ready for 03-02 chart components
-last_updated: "2026-06-02T23:59:38Z"
-last_activity: "2026-06-02 — Phase 3 plan 1 complete: 4 transform functions (prepareChartData, bucketByWeek, getTop10ByImpressions, computeCadenceStats) TDD GREEN, 35 tests passing"
+stopped_at: Completed 03-02 auto tasks — 3 chart components built and wired; awaiting human-verify checkpoint at Task 3
+last_updated: "2026-06-03T00:07:00Z"
+last_activity: "2026-06-03 — Phase 3 plan 2 auto tasks complete: ImpressionsChart, EngagementChart, CadenceSection built; dashboard wired with 4 useMemo calls; build clean, 35 tests passing"
 progress:
   total_phases: 6
   completed_phases: 2
@@ -25,10 +25,10 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 
 ## Current Position
 
-Phase: 3 of 6 (Charts and Cadence) — In progress (1/2 plans complete)
-Plan: Phase 3 plan 1 complete — 03-02-PLAN.md is next
-Status: 03-01 TDD GREEN — 4 transform functions proven, ready for chart components
-Last activity: 2026-06-02 — 4 new transform functions TDD GREEN; 35 tests passing, 0 regressions
+Phase: 3 of 6 (Charts and Cadence) — In progress (2/2 auto tasks complete; awaiting human-verify)
+Plan: Phase 3 plan 2 auto tasks done — paused at Task 3 checkpoint:human-verify
+Status: 03-02 auto tasks complete — ImpressionsChart + EngagementChart + CadenceSection built and wired
+Last activity: 2026-06-03 — 3 chart components built, dashboard wired; npm run build clean, 35 tests passing
 
 Progress: [█████████░] 78%
 
@@ -88,6 +88,9 @@ Recent decisions affecting current work:
 - [Phase 03-charts-and-cadence]: prepareChartData threshold is > 30 posts for weekly aggregation — avoids busy daily charts
 - [Phase 03-charts-and-cadence]: consistencyScore derived from coefficient of variation (stdDev/mean of gaps) scaled 0-100
 - [Phase 03-charts-and-cadence]: WeeklyBucket and buildCadenceSummary are non-exported implementation details
+- [Phase 03-charts-and-cadence]: ReferenceDot x-value uses dateLabel string (not dateISO) — Recharts 3.x x must match XAxis dataKey value
+- [Phase 03-charts-and-cadence]: top3 derived from top10.slice(0,3) via separate useMemo — consistent sort order with top10
+- [Phase 03-charts-and-cadence]: CadenceSection renders fragment — parent section div owns outer shadow; cards provide inner structure
 
 ### Pending Todos
 
