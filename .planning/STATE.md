@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Completed 02-02-PLAN.md — Phase 2 complete, human-verify approved, ready for Phase 3
-last_updated: "2026-06-02T21:21:35.513Z"
-last_activity: "2026-06-02 — Phase 2 complete: HeroStats verified (1,251 impressions, 8.8% engagement, 9 posts)"
+status: in_progress
+stopped_at: Completed 03-01-PLAN.md — TDD GREEN for 4 new transform functions, ready for 03-02 chart components
+last_updated: "2026-06-02T23:59:38Z"
+last_activity: "2026-06-02 — Phase 3 plan 1 complete: 4 transform functions (prepareChartData, bucketByWeek, getTop10ByImpressions, computeCadenceStats) TDD GREEN, 35 tests passing"
 progress:
   total_phases: 6
   completed_phases: 2
-  total_plans: 7
-  completed_plans: 7
-  percent: 75
+  total_plans: 9
+  completed_plans: 8
+  percent: 78
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 
 ## Current Position
 
-Phase: 3 of 6 (Charts and Cadence) — Ready to start
-Plan: Phase 2 complete (2/2 plans), Phase 3 not yet started
-Status: Phase 2 verified and complete — awaiting Phase 3 planning
-Last activity: 2026-06-02 — Phase 2 complete: HeroStats verified (1,251 impressions, 8.8% engagement, 9 posts)
+Phase: 3 of 6 (Charts and Cadence) — In progress (1/2 plans complete)
+Plan: Phase 3 plan 1 complete — 03-02-PLAN.md is next
+Status: 03-01 TDD GREEN — 4 transform functions proven, ready for chart components
+Last activity: 2026-06-02 — 4 new transform functions TDD GREEN; 35 tests passing, 0 regressions
 
-Progress: [█████████░] 75%
+Progress: [█████████░] 78%
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Progress: [█████████░] 75%
 | Phase 01-csv-upload-and-parsing P05 | 1 | 1 tasks | 3 files |
 | Phase 02-hero-stats-and-data-transforms P01 | 1 | 2 tasks | 2 files |
 | Phase 02-hero-stats-and-data-transforms P02 | 3 | 2 tasks | 2 files |
+| Phase 03-charts-and-cadence P01 | 6 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -83,6 +84,10 @@ Recent decisions affecting current work:
 - [Phase 02-hero-stats-and-data-transforms]: normalizedRates computed inline (not stored back on posts) — LinkedInPost objects remain read-only
 - [Phase 02-hero-stats-and-data-transforms]: HeroStats is purely presentational — no internal state; useMemo in dashboard/page.tsx owns computation
 - [Phase 02-hero-stats-and-data-transforms]: stats useMemo returns null when parsedData is null — conditional render avoids null propagation into HeroStats
+- [Phase 03-charts-and-cadence]: bucketByWeek uses weekStartsOn: 1 (Monday-anchored) matching LinkedIn's publishing week convention
+- [Phase 03-charts-and-cadence]: prepareChartData threshold is > 30 posts for weekly aggregation — avoids busy daily charts
+- [Phase 03-charts-and-cadence]: consistencyScore derived from coefficient of variation (stdDev/mean of gaps) scaled 0-100
+- [Phase 03-charts-and-cadence]: WeeklyBucket and buildCadenceSummary are non-exported implementation details
 
 ### Pending Todos
 
@@ -95,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-02T22:00:00Z
-Stopped at: Completed 02-02-PLAN.md — Phase 2 complete, human-verify approved, ready for Phase 3
+Last session: 2026-06-02T23:59:38Z
+Stopped at: Completed 03-01-PLAN.md — TDD GREEN for 4 new transform functions, ready for 03-02 chart components
 Resume file: None

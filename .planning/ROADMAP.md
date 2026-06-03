@@ -67,7 +67,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — TDD: append ChartDataPoint + CadenceStats types (RED), implement 4 new transform functions (GREEN)
+- [x] 03-01-PLAN.md — TDD: append ChartDataPoint + CadenceStats types (RED), implement 4 new transform functions (GREEN)
 - [ ] 03-02-PLAN.md — Build ImpressionsChart + EngagementChart + CadenceSection components, wire dashboard, human verification
 
 ### Phase 4: Top Posts Table
@@ -110,7 +110,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. CSV Upload and Parsing | 5/5 | Complete    | 2026-06-02 |
 | 2. Hero Stats and Data Transforms | 2/2 | Complete    | 2026-06-02 |
-| 3. Charts and Cadence | 0/2 | Not started | - |
+| 3. Charts and Cadence | 1/2 | In progress | - |
 | 4. Top Posts Table | 0/TBD | Not started | - |
 | 5. AI Analysis Layer | 0/TBD | Not started | - |
 | 6. Polish and Demo Prep | 0/TBD | Not started | - |
