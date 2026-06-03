@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { normalizeEngagementRate, computeSummaryStats, prepareChartData, bucketByWeek, getTop10ByImpressions, computeCadenceStats } from '@/lib/dataTransforms';
+import { normalizeEngagementRate, computeSummaryStats, prepareChartData, bucketByWeek, getTop10ByImpressions, computeCadenceStats, getTop5ByEngagementRate } from '@/lib/dataTransforms';
 import type { LinkedInPost } from '@/types/analytics';
 
 const FIXTURE_POSTS: LinkedInPost[] = [
@@ -206,5 +206,48 @@ describe('computeCadenceStats', () => {
   it('summary string contains bestDay value', () => {
     const result = computeCadenceStats(FIXTURE_POSTS);
     expect(result.summary).toContain(result.bestDay);
+  });
+});
+
+describe('getTop5ByEngagementRate', () => {
+  it('returns exactly 5 posts when given > 5 posts (ELEVEN_POSTS)', () => {
+    const result = getTop5ByEngagementRate(ELEVEN_POSTS);
+    expect(result.length).toBe(5);
+  });
+
+  it('returned posts are sorted by normalized engagement rate descending', () => {
+    const result = getTop5ByEngagementRate(ELEVEN_POSTS);
+    for (let i = 1; i < result.length; i++) {
+      expect(normalizeEngagementRate(result[i - 1].engagementRate))
+        .toBeGreaterThanOrEqual(normalizeEngagementRate(result[i].engagementRate));
+    }
+  });
+
+  it('returns all 5 posts when given exactly 5 posts (FIXTURE_POSTS)', () => {
+    const result = getTop5ByEngagementRate(FIXTURE_POSTS);
+    expect(result.length).toBe(5);
+  });
+
+  it('returns all posts when given fewer than 5 posts', () => {
+    const result = getTop5ByEngagementRate(FIXTURE_POSTS.slice(0, 3));
+    expect(result.length).toBe(3);
+  });
+
+  it('does not mutate the original array', () => {
+    const firstDateBefore = ELEVEN_POSTS[0].date;
+    getTop5ByEngagementRate(ELEVEN_POSTS);
+    expect(ELEVEN_POSTS[0].date).toBe(firstDateBefore);
+  });
+
+  it('sorts mixed decimal and percentage engagement rates correctly', () => {
+    const mixedPosts: LinkedInPost[] = [
+      { ...FIXTURE_POSTS[0], engagementRate: 0.05 },  // normalizes to 5.0
+      { ...FIXTURE_POSTS[1], engagementRate: 8.0 },   // already a percentage: 8.0
+      { ...FIXTURE_POSTS[2], engagementRate: 0.03 },  // normalizes to 3.0
+    ];
+    const result = getTop5ByEngagementRate(mixedPosts);
+    expect(result[0].engagementRate).toBe(8.0);
+    expect(result[1].engagementRate).toBe(0.05);
+    expect(result[2].engagementRate).toBe(0.03);
   });
 });
