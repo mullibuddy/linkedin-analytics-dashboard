@@ -17,15 +17,15 @@
 ### Dashboard — Stats & Charts
 
 - [x] **DASH-01**: Hero stats bar shows total impressions, average engagement rate (%), best performing post, and post count
-- [ ] **DASH-02**: Impressions over time displayed as a line chart with hover tooltip (date + impressions + truncated content)
-- [ ] **DASH-03**: Top 3 performing posts marked with a distinct dot on the impressions chart
-- [ ] **DASH-04**: If more than 30 posts, chart aggregates by week for readability
-- [ ] **DASH-05**: Engagement breakdown displayed as a grouped bar chart for top 10 posts (likes, comments, shares, clicks)
+- [x] **DASH-02**: Impressions over time displayed as a line chart with hover tooltip (date + impressions + truncated content)
+- [x] **DASH-03**: Top 3 performing posts marked with a distinct dot on the impressions chart
+- [x] **DASH-04**: If more than 30 posts, chart aggregates by week for readability
+- [x] **DASH-05**: Engagement breakdown displayed as a grouped bar chart for top 10 posts (likes, comments, shares, clicks)
 - [ ] **DASH-06**: Top posts table shows top 5 by impressions and top 5 by engagement rate as two side-by-side ranked lists
 - [ ] **DASH-07**: Each post row in the table shows rank, date, truncated content (60 chars), impressions, engagement rate, and metric badges
 - [ ] **DASH-08**: Clicking a post in the table expands it to show full content
-- [ ] **DASH-09**: Cadence analysis shows posts per week bar chart, best performing day, avg days between posts, and consistency score
-- [ ] **DASH-10**: Cadence section includes a plain-English summary sentence
+- [x] **DASH-09**: Cadence analysis shows posts per week bar chart, best performing day, avg days between posts, and consistency score
+- [x] **DASH-10**: Cadence section includes a plain-English summary sentence
 
 ### AI Analysis
 
@@ -43,7 +43,7 @@
 - [x] **TECH-01**: Engagement rate normalized from decimal to percentage in dataTransforms.ts
 - [x] **TECH-02**: Parsed CSV data passed from upload page to dashboard via sessionStorage
 - [x] **TECH-03**: Dashboard page redirects to upload if sessionStorage data is missing
-- [ ] **TECH-04**: All chart and interactive components use 'use client' directive; Anthropic SDK is server-only
+- [x] **TECH-04**: All chart and interactive components use 'use client' directive; Anthropic SDK is server-only
 - [ ] **TECH-05**: Dashboard is mobile responsive — charts full width, table collapses to cards
 
 ## v2 Requirements
@@ -81,13 +81,13 @@
 | TECH-02 | Phase 2 | Complete |
 | TECH-03 | Phase 2 | Complete |
 | DASH-01 | Phase 2 | Complete |
-| DASH-02 | Phase 3 | Pending |
-| DASH-03 | Phase 3 | Pending |
-| DASH-04 | Phase 3 | Pending |
-| DASH-05 | Phase 3 | Pending |
-| DASH-09 | Phase 3 | Pending |
-| DASH-10 | Phase 3 | Pending |
-| TECH-04 | Phase 3 | Pending |
+| DASH-02 | Phase 3 | Complete |
+| DASH-03 | Phase 3 | Complete |
+| DASH-04 | Phase 3 | Complete |
+| DASH-05 | Phase 3 | Complete |
+| DASH-09 | Phase 3 | Complete |
+| DASH-10 | Phase 3 | Complete |
+| TECH-04 | Phase 3 | Complete |
 | DASH-06 | Phase 4 | Pending |
 | DASH-07 | Phase 4 | Pending |
 | DASH-08 | Phase 4 | Pending |

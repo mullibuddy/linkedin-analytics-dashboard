@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: CSV Upload and Parsing** - Upload page with drag-and-drop, BOM stripping, dual-format detection, and parse confirmation (completed 2026-06-02)
 - [x] **Phase 2: Hero Stats and Data Transforms** - dataTransforms.ts verified with correct numbers visible in hero stats bar (completed 2026-06-02)
-- [ ] **Phase 3: Charts and Cadence** - Line chart, grouped bar chart, and cadence analysis rendered from proven data
+- [x] **Phase 3: Charts and Cadence** - Line chart, grouped bar chart, and cadence analysis rendered from proven data (completed 2026-06-03)
 - [ ] **Phase 4: Top Posts Table** - Ranked tables (impressions + engagement rate) with expandable rows
 - [ ] **Phase 5: AI Analysis Layer** - Claude API route with extractJSON, animated loading, performance cards, and recommendation cards
 - [ ] **Phase 6: Polish and Demo Prep** - Mobile responsive layout, deployment verification, demo flow hardened end-to-end
@@ -110,7 +110,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. CSV Upload and Parsing | 5/5 | Complete    | 2026-06-02 |
 | 2. Hero Stats and Data Transforms | 2/2 | Complete    | 2026-06-02 |
-| 3. Charts and Cadence | 2/2 | Complete (pending human verify) | - |
+| 3. Charts and Cadence | 2/2 | Complete | 2026-06-03 |
 | 4. Top Posts Table | 0/TBD | Not started | - |
 | 5. AI Analysis Layer | 0/TBD | Not started | - |
 | 6. Polish and Demo Prep | 0/TBD | Not started | - |
