@@ -115,6 +115,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. CSV Upload and Parsing | 5/5 | Complete    | 2026-06-02 |
 | 2. Hero Stats and Data Transforms | 2/2 | Complete    | 2026-06-02 |
 | 3. Charts and Cadence | 2/2 | Complete    | 2026-06-03 |
-| 4. Top Posts Table | 2/2 | Complete    | 2026-06-02 |
+| 4. Top Posts Table | 2/2 | Complete    | 2026-06-03 |
 | 5. AI Analysis Layer | 0/TBD | Not started | - |
 | 6. Polish and Demo Prep | 0/TBD | Not started | - |
