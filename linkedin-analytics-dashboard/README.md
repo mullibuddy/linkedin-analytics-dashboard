@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LinkedIn Analytics Dashboard
+
+A personal analytics tool that turns your LinkedIn CSV export into visual performance charts and AI-powered content strategy recommendations — built as part of the [Vibe Built](https://www.linkedin.com/in/briansaporito/) series.
+
+## What It Does
+
+- Upload your LinkedIn analytics CSV and instantly see your content performance
+- Impressions trend line chart with your top 3 posts highlighted
+- Engagement breakdown bar chart (likes, comments, shares, clicks)
+- Posting cadence analysis (best day, consistency score, posts per week)
+- Top 5 posts ranked by impressions and engagement rate
+- AI analysis via Claude that identifies your top themes, what fell flat, hidden wins, and gives you 3 ready-to-write post ideas with actual opening hooks
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/mullibuddy/linkedin-analytics-dashboard.git
+cd linkedin-analytics-dashboard/linkedin-analytics-dashboard
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Add your Anthropic API key
+
+Create a `.env.local` file in the `linkedin-analytics-dashboard/` directory:
+
+```
+ANTHROPIC_API_KEY=your_key_here
+```
+
+Get a key at [console.anthropic.com](https://console.anthropic.com). The AI analysis costs a few cents per run.
+
+### 4. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Getting Your LinkedIn CSV
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Go to LinkedIn → Analytics & tools → Export LinkedIn data
+2. Request a "Creator Analytics" or "Content" export
+3. Download the CSV and upload it to the app
 
-## Learn More
+> The app handles Creator Analytics format with columns for impressions, engagement rate, likes, comments, shares, and clicks.
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Next.js 15](https://nextjs.org) — App Router
+- [Tailwind CSS v4](https://tailwindcss.com) — styling
+- [Recharts](https://recharts.org) — charts
+- [PapaParse](https://www.papaparse.com) — CSV parsing
+- [Anthropic SDK](https://www.npmjs.com/package/@anthropic-ai/sdk) — Claude AI analysis
+- [date-fns](https://date-fns.org) — date calculations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Running Tests
 
-## Deploy on Vercel
+```bash
+npm run test:run
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+45 unit tests covering CSV parsing, data transforms, and the JSON extraction utility.
