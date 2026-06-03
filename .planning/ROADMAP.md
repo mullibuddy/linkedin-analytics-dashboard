@@ -94,7 +94,12 @@ Plans:
   3. Performance analysis cards show top 3 themes with data citations, engagement patterns, content that fell flat, and hidden wins
   4. Recommendation cards show 3 next post ideas with actual hook text, optimal posting schedule, one specific thing to stop, and a format tip
   5. If the Claude API call fails, dashboard data remains fully visible and a retry button appears in the AI section only
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — TDD: extractJSON unit tests (RED then GREEN) — AI-03
+- [ ] 05-02-PLAN.md — API route: app/api/analyze/route.ts with maxDuration, buildPrompt, extractJSON — AI-02, AI-03, AI-04
+- [ ] 05-03-PLAN.md — UI components (AnalyzeButton, AILoadingSequence, AIPerformanceCards, AIRecommendationCards) + dashboard wiring + human verification — AI-01, AI-05, AI-06, AI-07, AI-08
 
 ### Phase 6: Polish and Demo Prep
 **Goal**: The dashboard looks polished on mobile and the end-to-end demo flow works without surprises on the deployed URL
@@ -116,5 +121,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Hero Stats and Data Transforms | 2/2 | Complete    | 2026-06-02 |
 | 3. Charts and Cadence | 2/2 | Complete    | 2026-06-03 |
 | 4. Top Posts Table | 2/2 | Complete    | 2026-06-03 |
-| 5. AI Analysis Layer | 0/TBD | Not started | - |
+| 5. AI Analysis Layer | 0/3 | Not started | - |
 | 6. Polish and Demo Prep | 0/TBD | Not started | - |
