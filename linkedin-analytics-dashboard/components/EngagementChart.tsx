@@ -32,7 +32,7 @@ export default function EngagementChart({ posts }: EngagementChartProps) {
     <ResponsiveContainer width="100%" height={320}>
       <BarChart
         data={chartData}
-        margin={{ top: 10, right: 20, bottom: 60, left: 10 }}
+        margin={{ top: 5, right: 20, bottom: 60, left: 10 }}
       >
         <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F0" />
         <XAxis
@@ -42,7 +42,7 @@ export default function EngagementChart({ posts }: EngagementChartProps) {
         />
         <YAxis tick={{ fontSize: 12 }} />
         <Tooltip />
-        <Legend />
+        <Legend verticalAlign="top" height={36} />
         <Bar dataKey="likes" fill="var(--color-chart-blue)" name="Likes" />
         <Bar dataKey="comments" fill="var(--color-chart-green)" name="Comments" />
         <Bar dataKey="shares" fill="var(--color-chart-amber)" name="Shares" />
