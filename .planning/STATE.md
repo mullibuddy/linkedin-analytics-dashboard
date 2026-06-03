@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Completed 04-01-PLAN.md — getTop5ByEngagementRate TDD complete, 41 tests green
-last_updated: "2026-06-03T00:47:34Z"
-last_activity: 2026-06-03 — TDD RED-GREEN for getTop5ByEngagementRate; 6 new tests + implementation; full suite 41/41
+stopped_at: Completed 04-02-PLAN.md — TopPostsTable built and wired; awaiting human verify (DASH-06, DASH-07, DASH-08)
+last_updated: "2026-06-03T00:50:43Z"
+last_activity: 2026-06-03 — Built TopPostsTable component + wired into dashboard; 41 tests green, build exits 0
 progress:
   total_phases: 6
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 10
-  completed_plans: 10
-  percent: 91
+  completed_plans: 11
+  percent: 95
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 
 ## Current Position
 
-Phase: 4 of 6 (Top Posts Table) — IN PROGRESS
-Plan: 04-01 fully complete — TDD RED-GREEN for getTop5ByEngagementRate; 41 tests green
-Status: Phase 4 started. Plan 04-01 done. Next: 04-02 (TopPostsTable component + wiring)
-Last activity: 2026-06-03 — TDD RED-GREEN for getTop5ByEngagementRate; 6 new tests + implementation; full suite 41/41
+Phase: 4 of 6 (Top Posts Table) — COMPLETE (awaiting human verify checkpoint)
+Plan: 04-02 fully complete — TopPostsTable component built and wired into dashboard; 41 tests green
+Status: Phase 4 complete. All plans done. Awaiting human verification of DASH-06, DASH-07, DASH-08 at http://localhost:3004
+Last activity: 2026-06-03 — Built TopPostsTable component + wired into dashboard; 41 tests green, build exits 0
 
-Progress: [█████████░] 89%
+Progress: [█████████░] 95%
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ Progress: [█████████░] 89%
 | Phase 03-charts-and-cadence P01 | 6 | 2 tasks | 3 files |
 | Phase 03-charts-and-cadence P02 | 8 | 3 tasks | 4 files |
 | Phase 04-top-posts-table P01 | 5 | 2 tasks | 2 files |
+| Phase 04-top-posts-table P02 | 5 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -96,6 +97,8 @@ Recent decisions affecting current work:
 - [Phase 03-charts-and-cadence]: EngagementChart Legend verticalAlign=top — bottom legend collides with angled -35deg X-axis labels; top position eliminates collision
 - [Phase 04-top-posts-table]: normalizeEngagementRate called in comparator only — engagementRate field on LinkedInPost stays untouched (mirrors Phase 2 normalizedRates-inline decision)
 - [Phase 04-top-posts-table]: slice(0, 5) after sort handles both under-5 and over-5 inputs correctly — no special-case branching needed
+- [Phase 04-top-posts-table]: expandedId is shared across both TopPostsTable columns — post appearing in both lists expands in both simultaneously (intentional)
+- [Phase 04-top-posts-table]: top5ByImpressions derived from top10.slice(0,5) — consistent sort order with existing top10 memo
 
 ### Pending Todos
 
@@ -108,6 +111,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-03T00:47:34Z
-Stopped at: Completed 04-01-PLAN.md — getTop5ByEngagementRate TDD complete, 41 tests green
+Last session: 2026-06-03T00:50:43Z
+Stopped at: Completed 04-02-PLAN.md — TopPostsTable built + wired; awaiting human verify (DASH-06, DASH-07, DASH-08) at http://localhost:3004
 Resume file: None

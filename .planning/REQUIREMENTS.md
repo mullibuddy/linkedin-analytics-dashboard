@@ -21,9 +21,9 @@
 - [x] **DASH-03**: Top 3 performing posts marked with a distinct dot on the impressions chart
 - [x] **DASH-04**: If more than 30 posts, chart aggregates by week for readability
 - [x] **DASH-05**: Engagement breakdown displayed as a grouped bar chart for top 10 posts (likes, comments, shares, clicks)
-- [ ] **DASH-06**: Top posts table shows top 5 by impressions and top 5 by engagement rate as two side-by-side ranked lists
-- [ ] **DASH-07**: Each post row in the table shows rank, date, truncated content (60 chars), impressions, engagement rate, and metric badges
-- [ ] **DASH-08**: Clicking a post in the table expands it to show full content
+- [x] **DASH-06**: Top posts table shows top 5 by impressions and top 5 by engagement rate as two side-by-side ranked lists
+- [x] **DASH-07**: Each post row in the table shows rank, date, truncated content (60 chars), impressions, engagement rate, and metric badges
+- [x] **DASH-08**: Clicking a post in the table expands it to show full content
 - [x] **DASH-09**: Cadence analysis shows posts per week bar chart, best performing day, avg days between posts, and consistency score
 - [x] **DASH-10**: Cadence section includes a plain-English summary sentence
 
@@ -88,9 +88,9 @@
 | DASH-09 | Phase 3 | Complete |
 | DASH-10 | Phase 3 | Complete |
 | TECH-04 | Phase 3 | Complete |
-| DASH-06 | Phase 4 | Pending |
-| DASH-07 | Phase 4 | Pending |
-| DASH-08 | Phase 4 | Pending |
+| DASH-06 | Phase 4 | Complete |
+| DASH-07 | Phase 4 | Complete |
+| DASH-08 | Phase 4 | Complete |
 | AI-01 | Phase 5 | Pending |
 | AI-02 | Phase 5 | Pending |
 | AI-03 | Phase 5 | Pending |
