@@ -3,8 +3,11 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import type { ParsedData } from '@/types/analytics';
-import { computeSummaryStats } from '@/lib/dataTransforms';
+import { computeSummaryStats, prepareChartData, getTop10ByImpressions, computeCadenceStats } from '@/lib/dataTransforms';
 import HeroStats from '@/components/HeroStats';
+import ImpressionsChart from '@/components/ImpressionsChart';
+import EngagementChart from '@/components/EngagementChart';
+import CadenceSection from '@/components/CadenceSection';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -12,6 +15,26 @@ export default function DashboardPage() {
 
   const stats = useMemo(
     () => parsedData ? computeSummaryStats(parsedData.posts) : null,
+    [parsedData]
+  );
+
+  const top10 = useMemo(
+    () => parsedData ? getTop10ByImpressions(parsedData.posts) : [],
+    [parsedData]
+  );
+
+  const chartData = useMemo(
+    () => parsedData ? prepareChartData(parsedData.posts) : [],
+    [parsedData]
+  );
+
+  const top3 = useMemo(
+    () => top10.slice(0, 3),
+    [top10]
+  );
+
+  const cadenceStats = useMemo(
+    () => parsedData ? computeCadenceStats(parsedData.posts) : null,
     [parsedData]
   );
 
@@ -42,6 +65,31 @@ export default function DashboardPage() {
       <div className="max-w-4xl mx-auto">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
         {stats && <HeroStats stats={stats} />}
+
+        {/* Impressions Over Time */}
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Impressions Over Time</h2>
+          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <ImpressionsChart data={chartData} top3={top3} />
+          </div>
+        </section>
+
+        {/* Engagement Breakdown */}
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Engagement Breakdown (Top 10)</h2>
+          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <EngagementChart posts={top10} />
+          </div>
+        </section>
+
+        {/* Posting Cadence */}
+        {cadenceStats && (
+          <section className="mt-8">
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+              <CadenceSection stats={cadenceStats} />
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );
