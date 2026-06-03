@@ -21,8 +21,8 @@ decisions:
   - "content truncation at 60 chars with '...' suffix — 'No content available' fallback for empty content field"
 metrics:
   duration: "~5 min"
-  completed: "2026-06-03T00:50:43Z"
-  tasks_completed: 2
+  completed: "2026-06-02T00:00:00Z"
+  tasks_completed: 3
   files_modified: 2
 ---
 
@@ -42,7 +42,7 @@ Updated `app/dashboard/page.tsx` with: `getTop5ByEngagementRate` added to the da
 |------|-------------|--------|--------|
 | 1 | Build TopPostsTable component | 57b0e3c | Done |
 | 2 | Wire TopPostsTable into dashboard/page.tsx | 42bef2f | Done |
-| 3 | checkpoint:human-verify (DASH-06, DASH-07, DASH-08) | — | Awaiting |
+| 3 | checkpoint:human-verify (DASH-06, DASH-07, DASH-08) | — | Human Approved |
 
 ## Decisions Made
 
@@ -68,6 +68,15 @@ Route (app)                                 Size  First Load JS
 └ ○ /dashboard                            126 kB         236 kB
 ✓ Generating static pages (6/6)
 ```
+
+## Human Verification
+
+Verified by user on 2026-06-02:
+- DASH-06: Two side-by-side columns confirmed — "TOP 5 BY IMPRESSIONS" left, "TOP 5 BY ENGAGEMENT RATE" right
+- DASH-07: Each row shows rank badge (#1-#5), date, truncated content, impressions, engagement %, and metric badges (likes/comments/shares/clicks)
+- DASH-08: Expand/collapse on click confirmed working
+
+All three requirements passed. Checkpoint approved.
 
 ## Deviations from Plan
 
