@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: "Completed 04-02-PLAN.md — Phase 4 human-verified and complete. Next: Phase 5 AI Analysis Layer."
-last_updated: "2026-06-03T01:04:12.263Z"
-last_activity: 2026-06-02 — Phase 4 human verification passed. All requirements confirmed in browser.
+status: in_progress
+stopped_at: "Completed 05-01-PLAN.md — extractJSON utility with 4 passing unit tests."
+last_updated: "2026-06-03T01:37:00Z"
+last_activity: 2026-06-03 — Phase 5 Plan 01 complete. extractJSON TDD (RED + GREEN), 45/45 tests passing.
 progress:
   total_phases: 6
   completed_phases: 4
   total_plans: 11
-  completed_plans: 11
-  percent: 95
+  completed_plans: 12
+  percent: 96
 ---
 
 # Project State
@@ -25,10 +25,10 @@ See: .planning/PROJECT.md (updated 2026-06-01)
 
 ## Current Position
 
-Phase: 4 of 6 (Top Posts Table) — VERIFIED COMPLETE
-Plan: 04-02 done — human-verified DASH-06 (two ranked lists), DASH-07 (row format), DASH-08 (expand/collapse)
-Status: Phase 4 fully complete. Ready to begin Phase 5 (AI Analysis Layer).
-Last activity: 2026-06-02 — Phase 4 human verification passed. All requirements confirmed in browser.
+Phase: 5 of 6 (AI Analysis Layer) — IN PROGRESS
+Plan: 05-01 done — extractJSON utility with TDD (4 tests, RED then GREEN)
+Status: Phase 5 in progress. Plan 05-01 complete. Next: 05-02 (API route with buildPrompt + extractJSON).
+Last activity: 2026-06-03 — extractJSON implemented and verified, 45/45 tests passing.
 
 Progress: [█████████░] 95%
 
@@ -59,6 +59,7 @@ Progress: [█████████░] 95%
 | Phase 03-charts-and-cadence P02 | 8 | 3 tasks | 4 files |
 | Phase 04-top-posts-table P01 | 5 | 2 tasks | 2 files |
 | Phase 04-top-posts-table P02 | 5 | 2 tasks | 2 files |
+| Phase 05-ai-analysis-layer P01 | 1 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -99,6 +100,8 @@ Recent decisions affecting current work:
 - [Phase 04-top-posts-table]: slice(0, 5) after sort handles both under-5 and over-5 inputs correctly — no special-case branching needed
 - [Phase 04-top-posts-table]: expandedId is shared across both TopPostsTable columns — post appearing in both lists expands in both simultaneously (intentional)
 - [Phase 04-top-posts-table]: top5ByImpressions derived from top10.slice(0,5) — consistent sort order with existing top10 memo
+- [Phase 05-ai-analysis-layer]: extractJSON uses two-step regex: fence strip first, then prose extraction — handles all four Claude output variants
+- [Phase 05-ai-analysis-layer]: extractJSON fallback returns trimmed text so caller's JSON.parse() surfaces the error with full context
 
 ### Pending Todos
 
@@ -111,6 +114,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-02T00:00:00Z
-Stopped at: Completed 04-02-PLAN.md — Phase 4 human-verified and complete. Next: Phase 5 AI Analysis Layer.
+Last session: 2026-06-03T01:37:00Z
+Stopped at: Completed 05-01-PLAN.md — extractJSON TDD complete. Next: 05-02 (API route).
 Resume file: None

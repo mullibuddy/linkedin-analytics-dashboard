@@ -97,7 +97,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — TDD: extractJSON unit tests (RED then GREEN) — AI-03
+- [x] 05-01-PLAN.md — TDD: extractJSON unit tests (RED then GREEN) — AI-03
 - [ ] 05-02-PLAN.md — API route: app/api/analyze/route.ts with maxDuration, buildPrompt, extractJSON — AI-02, AI-03, AI-04
 - [ ] 05-03-PLAN.md — UI components (AnalyzeButton, AILoadingSequence, AIPerformanceCards, AIRecommendationCards) + dashboard wiring + human verification — AI-01, AI-05, AI-06, AI-07, AI-08
 
@@ -121,5 +121,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Hero Stats and Data Transforms | 2/2 | Complete    | 2026-06-02 |
 | 3. Charts and Cadence | 2/2 | Complete    | 2026-06-03 |
 | 4. Top Posts Table | 2/2 | Complete    | 2026-06-03 |
-| 5. AI Analysis Layer | 0/3 | Not started | - |
+| 5. AI Analysis Layer | 1/3 | In progress | - |
 | 6. Polish and Demo Prep | 0/TBD | Not started | - |
